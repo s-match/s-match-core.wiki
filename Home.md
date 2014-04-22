@@ -10,3 +10,4 @@ Starting Points
  * [HowToBuild](https://github.com/s-match/s-match-core/wiki/HowToBuild) -- start hacking the code
  * [HowToReportBugs](https://github.com/s-match/s-match-core/wiki/HowToReportBugs) -- found a bug? report it!
  * HowToCallAPI -- [S-Match Examples](https://github.com/s-match/s-match-examples/) demonstrates the use of S-Match API.
+ * [Contributors](https://github.com/s-match/s-match-core/wiki/Contributors)
