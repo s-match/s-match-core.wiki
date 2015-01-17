@@ -2,4 +2,4 @@
 
 S-Match has many contributors: http://semanticmatching.org/credits.html
 
-This version includes the choice of Maven libraries for S-Match and modified CNF conversion in S-Match for compatibility with AIMA library completed by [Moaz Reyad](https://github.com/moazreyad) within [OpenDataTrentino](https://github.com/opendatatrentino/) project.
+Initial conversion of S-Match to Maven and choice of libraries available in Maven was completed by [Moaz Reyad](https://github.com/moazreyad) for [OpenDataTrentino](https://github.com/opendatatrentino/) project.
