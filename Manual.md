@@ -6,18 +6,18 @@ S-Match is a framework for semantic matching algorithms. It contains implementat
 
 ## Generic Semantic Matching
 
-S-Match is the original semantic matching algorithm, which gave birht to the homonymous framework. S-Match takes two input files which contain tree-like structures and computes the semantic relation for each pair of nodes between two trees.
+S-Match is the original semantic matching algorithm, which gave birth to the homonymous framework. S-Match takes two input files which contain tree-like structures and computes the semantic relation for each pair of nodes between two trees.
  
 The computation is performed in four steps:
 
  * **Step 1**: for all labels L in two trees, compute concepts of labels, ```C@L```. ```Preprocessor``` component executes this step.
  * **Step 2**: for all nodes N in two trees, compute concepts at nodes, ```C@N```. ```Classifier``` component executes this step.
- * **Step 3**: for all pairs of labels in two trees, compute relations among ```C@L```s. ```Element level matcher library``` component executes this step.
- * **Step 4**: for all pairs of nodes in two trees, compute relations among ```C@N```s. ```Structure level matcher``` component executes this step.
+ * **Step 3**: for all pairs of labels in two trees, compute relations among ```C@L```. ```Element level matcher library``` component executes this step.
+ * **Step 4**: for all pairs of nodes in two trees, compute relations among ```C@N```. ```Structure level matcher``` component executes this step.
 
 ## Minimal Semantic Matching
 
-There may be many redundant links in the resulting mapping returned by the generic ```S-Match``` algorithm. The minimal mapping algorithm filters the redundant links. No further filtering of the resulting mapping is possible without loosing its property of minimality. As an example, [conf/s-match-minimal.properties](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-minimal.properties) file contains the settings for the minimal matching. Minimal mapping can be computed from scratch by using proper tree matcher or it can be computed by filtering the mapping using filters. ```TreeMatcher``` configuration file key specifies the tree matcher for the matching process. It should point to the implementation of [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html) interface, such as [OptimizedStageTreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/OptimizedStageTreeMatcher.html) class which computes the minimal mapping.
+There may be many redundant links in the resulting mapping returned by the generic ```S-Match``` algorithm. The minimal mapping algorithm filters the redundant links. No further filtering of the resulting mapping is possible without loosing its property of minimality. As an example, [conf/s-match-minimal.xml](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-minimal.xml) file contains the settings for the minimal matching. Minimal mapping can be computed from scratch by using proper tree matcher or it can be computed by filtering the mapping using filters. ```TreeMatcher``` configuration file key specifies the tree matcher for the matching process. It should point to the implementation of [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html) interface, such as [OptimizedStageTreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/OptimizedStageTreeMatcher.html) class which computes the minimal mapping.
 
 Alternatively to using minimal tree matcher, a mapping filter can be used to minimize a mapping. ```MappingFilter``` configuration file key configures the filter to use for filtering the mapping. There are different filters implemented in ```S-Match```. They all implement [IMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/IMappingFilter.html) interface, and include [RedundantMappingFilterEQ](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/RedundantMappingFilterEQ.html) for removing redundant relations, [RetainRelationsMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/RetainRelationsMappingFilter.html) for retaining only relations of a specific type, and  [RandomSampleMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/RandomSampleMappingFilter.html) for sampling a mapping.
 
@@ -27,19 +27,17 @@ In many cases it is desirable to match structurally identical elements of both t
 
 Currently, SPSM is implemented by [SPSMMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/SPSMMappingFilter.html)  which uses the mapping results of [DefaultNodeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/node/DefaultNodeMatcher.html) for computing the similarity score between the input lightweight ontologies, then filtering the links in order to comply with the [SPSM](http://semanticmatching.org/spsm.html) rules.
 
-The configuration file [conf/s-match-spsm.properties](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-spsm.properties) contains an example setting for SPSM. ```TreeMatcher``` configuration file key specifies the tree matcher for the matching process. It should point to the implementation of [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html) interface, in this case, [SPSMTreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/spsm/SPSMTreeMatcher.html) class which computes the Structure Preseving mappings. The key ```TreeMatcher.SPSMTreeMatcher.nodeMatcher``` specifies the default node matcher to be used, for example [DefaultNodeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/node/DefaultNodeMatcher.html). The ```TreeMatcher.SPSMTreeMatcher.spsmFilter``` key should point to [SPSMMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/SPSMMappingFilter.html).
+The configuration file [conf/s-match-spsm.xml](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-spsm.xml) contains an example setting for SPSM. ```TreeMatcher``` configuration file key specifies the tree matcher for the matching process. It should point to the implementation of [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html) interface, in this case, [SPSMTreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/spsm/SPSMTreeMatcher.html) class which computes the Structure Preseving mappings. The key ```TreeMatcher.SPSMTreeMatcher.nodeMatcher``` specifies the default node matcher to be used, for example [DefaultNodeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/node/DefaultNodeMatcher.html). The ```TreeMatcher.SPSMTreeMatcher.spsmFilter``` key should point to [SPSMMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/SPSMMappingFilter.html).
 
 # Command Line Interface (CLI)
 
 S-Match command line interface consists of several parts: configuration files, commands, their arguments and options. Broadly speaking, the processing follows this scheme, implemented by the [CLI](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/CLI.html), which: 
  * loads the configuration file (default or specified),
- * overrides configuration properties from command line, if any, 
- * sets the properties (and thus initializes the components), 
  * takes in the specified command, 
  * takes in the command arguments,
  * executes the command by calling the appropriate API methods.
 
-To run S-Match sample matching task, execute ```bin\all-cw.bat``` or ```bin/all-cw.sh```. S-Match assumes that it is invoked with the bin as the working (current) directory and all relative paths in the configuration files are written assuming this. However, one can change the paths, they are not hardcoded.
+To run S-Match sample matching task, execute ```bin\all-cw.bat``` or ```bin/all-cw.sh```. S-Match assumes that it is invoked with the ```bin``` as the working (current) directory and all relative paths in the configuration files are written assuming this. However, one can change the paths, they are not hardcoded.
 
 The following commands are available in S-Match CLI:
 
@@ -52,17 +50,14 @@ The following commands are available in S-Match CLI:
 
 The following options are available in S-MatchCLI:
 
- * **-config=**	``file.properties`` Specifies the properties file which configures the components and the run-time parameters. See example configuration files, such as [s-match.properties](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match.properties) and [s-match-Tab2XML.properties](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-Tab2XML.properties)
- * **-property=**	``key=value`` Overrides the property ``key`` from the current properties file with the value ``value``. It is possible to use it multiple times.
+ * **-config=**	``file.xml`` Specifies the properties file which configures the components and the run-time parameters. See example configuration files, such as [s-match.xml](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match.xml) and [s-match-Tab2XML.xml](https://github.com/s-match/s-match-utils/blob/master/src/main/resources/conf/s-match-Tab2XML.xml)
 
-A configuration file is essential to proper S-Match operation. S-Match has a default configuration file which is read when no '''-config=''' option is specified. The default configuration is loaded from ``s-match.properties`` in the classpath.
-
-Configuration files provide a convenient way to configure the system. However, at times it might be useful to override one or two out of many options in the configuration file with another value. For example, if one conducts a series of experiments and wants to run a threshold value of a matcher through a certain range, then **-property=** command line option is a convenient way to accomplish this. It is possible to use the option multiple times, thus override several parameters in a configuration file.
+A configuration file is essential to proper S-Match operation. S-Match configuration files are Spring application contexts. Refer to [Spring documentation](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/), namely xml-based configuration for details on syntax and available options. S-Match has a default configuration file which is read when no ```-config=``` option is specified. The default configuration is loaded from ``s-match.xml`` in the classpath.
 
 The ``match-manager`` script provides a convenient way to call S-Match via the command line. It configures the classpath, Log4J, and JVM memory options. So, for example, to run a convert command one can execute:
 
 ```
-./match-manager.sh convert ../test-data/cw/c.txt ../test-data/cw/c.xml -config=../conf/s-match-Tab2XML.properties
+./match-manager.sh convert ../test-data/cw/c.txt ../test-data/cw/c.xml -config=../conf/s-match-Tab2XML.xml
 ```
 
 For further details see [CLI](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/CLI.html), which provides S-Match command line interface, and sample configuration files in the ``conf`` folder of the distribution.
@@ -71,9 +66,9 @@ For further details see [CLI](http://semanticmatching.org/javadocs/it/unitn/disi
 
 S-Match provides a graphical user interface for editing contexts and mappings. This interface can be launched using ```s-match-gui``` script.
 
-![S-Match GUI](https://sourceforge.net/apps/trac/s-match/attachment/wiki/Manual/S-Match-GUI-annotated.png)
+![S-Match GUI](http://semanticmatching.org/pictures/S-Match-GUI-annotated.png)
 
-The functionality of the GUI depends on the currently selected configuration file. **Drop-down box 1** lists available configuration files and on selection reconfigures S-Match accordingly. For example, which files will be listed in the open context dialog depends on which context loader is configured in the currently selected configuration file. The same applies to the matching procedure and saving: ```s-match.properties``` contains default configuration which loads and saves contexts into *.xml files and creates mappings using default algorithm, ```s-match-minimal.properties``` is useful for creating minimal mappings, ```s-match-Tab2XML.properties``` is useful for loading files in tab-delimited format.
+The functionality of the GUI depends on the currently selected configuration file. **Drop-down box 1** lists available configuration files and on selection reconfigures S-Match accordingly. For example, which files will be listed in the open context dialog depends on which context loader is configured in the currently selected configuration file. The same applies to the matching procedure and saving: ```s-match.xml``` contains default configuration which loads and saves contexts into *.xml files and creates mappings using default algorithm, ```s-match-minimal.xml``` is useful for creating minimal mappings, ```s-match-Tab2XML.xml``` is useful for loading files in tab-delimited format.
 
 **Text field 2** shows the location of currently loaded mapping and, if the mapping has been modified and has not been saved yet, the \* symbol is added to the end of mapping location. Similar text fields are located above the left and right trees, for the source and the target **Text field 5** contexts respectively.
 
@@ -88,14 +83,14 @@ If during tree navigation one selects a link, the corresponding node in the targ
 **Links table 11** contains links of the currently loaded mapping. It is synchronized in navigation with trees above, and when ones chooses a link in the table, it is selected in trees and vice versa. To save screen estate, **Log window 12**, as well as **Links table 11** can be collapsed using arrows on the divider.
 
 Let us walk through actions necessary to create a mapping between included in the distribution example classifications ``test-data/cw/c.txt`` and ``test-data/cw/w.txt``:
- 1. ``c.txt`` and ``w.txt`` are in tab-delimited format, therefore one needs to select the configuration ``s-match-Tab2XML.properties`` which contains tab-delimited format context loader
+ 1. ``c.txt`` and ``w.txt`` are in tab-delimited format, therefore one needs to select the configuration ``s-match-Tab2XML.xml`` which contains tab-delimited format context loader
  1. To load ``c.txt`` as source context, press Open Source context button, navigate to and select ``test-data/cw/c.txt``
  1. To load ``w.txt`` as target context, press Open Target context button, navigate to and select ``test-data/cw/w.txt``
- 1. To create a default mapping, change the configuration to ``s-match.properties``
+ 1. To create a default mapping, change the configuration to ``s-match.xml``
  1. Select Mapping->Create to preprocess the contexts, run the matching and create the mapping
  1. Select Mapping->Save to save the mapping
 
-If one wants to create a minimal mapping, one should select the ``s-match-minimal.properties`` configuration and then run the matching process by selecting Mapping->Create. Similarly, if one needs to save the mapping or context in a different format, or load from a different format, or use another matcher, such as SPSM - one should first select appropriate configuration and the execute the action.
+If one wants to create a minimal mapping, one should select the ``s-match-minimal.xml`` configuration and then run the matching process by selecting Mapping->Create. Similarly, if one needs to save the mapping or context in a different format, or load from a different format, or use another matcher, such as SPSM - one should first select appropriate configuration and the execute the action.
 
 # Framework
 
@@ -129,9 +124,7 @@ The result of the matching process is a mapping between two contexts, source and
 			
 # Components
 
-S-Match framework is built out of components. Components can be instantiated and configured by the [MatchManager](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/MatchManager.html) and other components. A component should implement the [IConfigurable](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/components/IConfigurable.html) interface. A base class for components is provided in the [Configurable](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/components/Configurable.html). Each component has its own configuration file key, which is used as a prefix for other component configuration keys.
-
-Components can be normal and global. Global components are introduced to support services reusable by several other components. For example, mappings are produced in several places (3rd and 4th step), therefore it makes sense to make a mapping factory a global component. Global components have the ``Global.`` prefix before the name of their configuration key.
+S-Match framework is built out of components. Components are instantiated as configured in the S-Match configuration file, which is a standard Spring application context file.
 
 S-Match contains the following components:
 
@@ -145,7 +138,7 @@ Deciders provide access to a SAT solver. A decider should implement the [ISATSol
 Matchers compute the semantic relations between concepts of label and concepts at node. There are two types of matchers in S-Match:
 
 ### Element Level
-Element level matchers compute the relations between concepts of label, that is, implement step 3 of S-Match algorithm. Element Level matchers are usually bundled in a Library. An element-level matcher library should implement the [IMatcherLibrary])http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html) interface. See [IMatcherLibrary](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html) for a list a available implementations.
+Element level matchers compute the relations between concepts of label, that is, implement step 3 of S-Match algorithm. Element Level matchers are usually bundled in a Library. An element-level matcher library should implement the [IMatcherLibrary](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html) interface. See [IMatcherLibrary](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html) for a list a available implementations.
 
 ### Structure Level
 Structure Level or Tree matchers compute the relations between concepts at node, that is, implement step 4 of S-Match algorithm. A tree matcher should implement the [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.htm) interface. See [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.htm) for a list of available implementations.
@@ -184,42 +177,25 @@ They render the mapping which is the result of a matching, into a file or a data
 Configuration files define the implementations of the components and constants used to run the program. There are three types of configuration in S-Match. 
 
 ## S-Match
-The ``s-match.properties``, ``s-match-minimal.properties`` and ``conf/s-match-Tab2XML.properties`` files are the examples of configuration settings for different matching scenarios. They configure S-Match components such as classifier, loader, renderer, preprocessor, matcher, filter and decider.
+The ``s-match.xml``, ``s-match-minimal.xml`` and ``conf/s-match-Tab2XML.xml`` files are the examples of configuration settings for different matching scenarios. They configure S-Match components such as classifier, loader, renderer, preprocessor, matcher, filter and decider.
 
-[MatchManager](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/MatchManager.html) instantiates and configures the initial list of components, which, in turn, read their configuration and might instantiate their own subcomponents. Only those components described in the configuration file are instantiated. Thus it is possible to avoid loading of relatively heavy components when they are not needed or to manage a memory footprint of S-Match by using appropriate components and trading memory for speed or vice versa. The ``s-match.properties`` configuration file is the most complete general-purpose configuration file. 
-
-A configuration file is a set of key=value pairs. A configuration file is divided into sections, a section per component. A section is a set of keys with a common prefix. A component configuration section has the following format:
-
-```
-ComponentKey=fully.qualified.ComponentClassName
-ComponentKey.ComponentClassName.key=value
-```
-
-Components prefixed with ``Global.`` can be reused in configuration of other components. These are instantiated once and are accessible to be reused. For example, declare the global component
-```
-Global.ComponentKey=fully.qualified.ComponentClassName
-``` 
-and reuse it as a subcomponent
-```
-AnotherComponentKey=fully.qualified.ComponentClassName
-AnotherComponentKey.ComponentClassName.key=Global.ComponentKey
-```
+[MatchManager](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/MatchManager.html) instantiates and configures the initial list of components, which, in turn, read their configuration and might instantiate their own subcomponents. Only those components described in the configuration file are instantiated. Thus it is possible to avoid loading of relatively heavy components when they are not needed or to manage a memory footprint of S-Match by using appropriate components and trading memory for speed or vice versa. The ``s-match.xml`` configuration file is the most complete general-purpose configuration file. 
 
 The initial list of components that [MatchManager](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/MatchManager.html) tries to instantiate includes:
- * Linguistic Oracle, configuration prefix ``LinguisticOracle``, see [ILinguisticOracle](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/oracles/ILinguisticOracle.html)
- * Sense Matcher, configuration prefix ``SenseMatcher``, see [ISenseMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/oracles/ISenseMatcher.html)
- * Mapping Factory, configuration prefix ``MappingFactory``, see [IMappingFactory](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/data/mappings/IMappingFactory.html)
- * Context Loader, configuration prefix ``ContextLoader``, see [IContextLoader](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/loaders/context/IContextLoader.html)
- * Context Renderer, configuration prefix ``ContextRenderer``, see [IContextRenderer](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/renderers/context/IContextRenderer.html)
- * Mapping Loader, configuration prefix ``MappingLoader``, see [IMappingLoader](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/loaders/mapping/IMappingLoader.html)
- * Mapping Renderer, configuration prefix ``MappingRenderer``, see [IMappingRenderer](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/renderers/mapping/IMappingRenderer.html)
- * Mapping Filter, configuration prefix ``MappingFilter``, see [IMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/IMappingFilter.html)
- * Context Preprocessor, configuration prefix ``ContextPreprocessor``, see [IContextPreprocessor](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/preprocessors/IContextPreprocessor.html)
- * Context Classifier, configuration prefix ``ContextClassifier``, see [IContextClassifier](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/classifiers/IContextClassifier.html)
- * Matcher Library, configuration prefix ``MatcherLibrary``, see [IMatcherLibrary](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html)
- * Tree Matcher, configuration prefix ``TreeMatcher``, see [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html)
+ * Linguistic Oracle, see [ILinguisticOracle](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/oracles/ILinguisticOracle.html)
+ * Sense Matcher, see [ISenseMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/oracles/ISenseMatcher.html)
+ * Mapping Factory, see [IMappingFactory](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/data/mappings/IMappingFactory.html)
+ * Context Loader, see [IContextLoader](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/loaders/context/IContextLoader.html)
+ * Context Renderer, see [IContextRenderer](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/renderers/context/IContextRenderer.html)
+ * Mapping Loader, see [IMappingLoader](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/loaders/mapping/IMappingLoader.html)
+ * Mapping Renderer, see [IMappingRenderer](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/renderers/mapping/IMappingRenderer.html)
+ * Mapping Filter, see [IMappingFilter](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/filters/IMappingFilter.html)
+ * Context Preprocessor, see [IContextPreprocessor](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/preprocessors/IContextPreprocessor.html)
+ * Context Classifier, see [IContextClassifier](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/classifiers/IContextClassifier.html)
+ * Matcher Library, see [IMatcherLibrary](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/element/IMatcherLibrary.html)
+ * Tree Matcher, see [ITreeMatcher](http://semanticmatching.org/javadocs/it/unitn/disi/smatch/matchers/structure/tree/ITreeMatcher.html)
 
-For configuration options available for a specific component see comments in ``s-match.properties`` or component javadoc or source file.
+For configuration options available for a specific component see comments in ``s-match.xml``, component javadoc and source file.
 
 ##  extJWNL
 S-Match uses [extJWNL](http://extjwnl.sourceforge.net/) to accesss WordNet. extJWNL is configured by the ``conf/file_properties.xml``. It configures the dictionary class path, WordNet version, local path of WordNet dictionary etc. By default, S-Match is configured with WordNet 3.1 via classpath resources.
