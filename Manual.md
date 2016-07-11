@@ -95,7 +95,7 @@ If one wants to create a minimal mapping, one should select the ``s-match-minima
 # Framework
 
 [S-Match framework](https://github.com/s-match) contains several modules to allow one to include necessary functionality as needed:
- * [S-Match Code](https://github.com/s-match/s-match-code) contains all major interfaces, data structures and some implementations.
+ * [S-Match Core](https://github.com/s-match/s-match-core) contains all major interfaces, data structures and some implementations.
  * [S-Match IO](https://github.com/s-match/s-match-io) contains several implementations of loaders and renderers.
  * [S-Match Logic](https://github.com/s-match/s-match-logic) contains implementations of SAT solvers, required to solve logical problems.
  * [S-Match NLP](https://github.com/s-match/s-match-nlp) contains implementations of context preprocessors which enable the conversion of natural language metadata into logical formulas.
