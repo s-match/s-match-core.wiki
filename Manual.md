@@ -2,6 +2,20 @@
 
 S-Match is a framework for semantic matching algorithms. It contains implementations of several algorithms.
 
+[Semantic Matching Algorithms](#semantic-matching-algorithms)
+
+[Command Line Interface (CLI)](#command-line-interface-cli)
+
+[Framework](#framework)
+
+[Application Program Interface (API)](#application-program-interface-api)
+
+[Data Structures](#data-structures)
+
+[Configuration](#configuration)
+
+_______________________________________________________________________
+
 # Semantic Matching Algorithms
 
 ## Generic Semantic Matching
