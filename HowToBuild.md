@@ -1,4 +1,15 @@
-S-Match uses [Apache Maven](http://maven.apache.org/) to build. Typically to build and install an artifact into local repository one has to run
+
+S-Match uses [Apache Maven](http://maven.apache.org/) to build. Most often, you just want to build it locally  on your machine. 
+
+[Building locally](#building-locally)
+
+[Building on a Continuos Integration system](#building-on-a-continuous-integration-system)
+
+___________________________________
+
+# Building locally
+
+Typically to build and install an artifact into local repository one has to run
 ```
 mvn clean install
 ```
@@ -52,3 +63,25 @@ and then execute
 mvn clean package -Psonatype-oss-release
 ```
 It will build ```s-match-utils/target/s-match-<VERSION>.zip```.
+
+# Building on a Continuous Integration system
+
+If you have a server that keeps building development version of S-Match and integrates it with your own software, you might want an easy way to depend on S-Match snapshots located on your server. 
+
+One solution that worked for us with Jenkins as CI was the following:
+
+1. Let Jenkins build stuff on the dev server
+2. Expose the jenkins m2 repository over the web (if you want you can password protect the directory, but we don't treat that case here)
+3. On each developer machine, add this line to the  `HOME/.m2/settings.xml` file 
+
+It will allow any build you do to automatically fetch the snapshots:
+
+        <repositories>
+               <repository>
+                     <id>my-dev-server</id>
+                     <name>My Dev Server</name>
+                     <url>http://my.dev-server.org/repository</url>
+               </repository>
+        </repositories>
+
+As server `url` you could put any place where you have the smatch jars placed with Maven directory structure, and this way you wouldn't need to modify poms of projects depending on s-match snapshots.
