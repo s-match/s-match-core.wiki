@@ -30,4 +30,4 @@ Run ```bin\s-match-gui.bat``` or ```bin/s-match-gui```.
 
 ## Documentation
 
-S-Match is accompanied by [S-Match Javadocs](http://semanticmatching.org/javadocs/) and [S-Match Wiki](https://github.com/s-match/s-match-core/wiki/).
+S-Match is accompanied by [S-Match Javadocs](http://semanticmatching.eu/javadocs/) and [S-Match Wiki](https://github.com/s-match/s-match-core/wiki/).
