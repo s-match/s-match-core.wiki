@@ -69,7 +69,7 @@ It will build ```target/s-match-<VERSION>.zip```
 
 To try it right away without unzipping, you can also do the following:
 
-**From `s-match-utils` directory, run**:
+**From `s-match-utils` directory**, run:
 
 ```bash
 cd target/dist/bin
