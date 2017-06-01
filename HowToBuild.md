@@ -55,7 +55,7 @@ for i in s-match-parent s-match-core s-match-io s-match-logic s-match-nlp s-matc
 
 To create binary distribution, use [S-Match Utils](https://github.com/s-match/s-match-utils/).
 
-***From `s-match-utils` directory:**
+**from `s-match-utils` directory:**
 
 Install legacy jars in your local repository:
 
@@ -71,7 +71,7 @@ It will build ```target/s-match-<VERSION>.zip```
 
 To try it right away without unzipping, you can also do the following:
 
-**From `s-match-utils` directory**:
+**from `s-match-utils` directory**:
 
 ```bash
 cd target/dist/bin
