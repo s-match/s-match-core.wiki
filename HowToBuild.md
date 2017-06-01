@@ -53,16 +53,40 @@ for %i in (s-match-parent,s-match-core,s-match-io,s-match-logic,s-match-nlp,s-ma
 for i in s-match-parent s-match-core s-match-io s-match-logic s-match-nlp s-match-nlp-annotation s-match-nlp-opennlp s-match-spsm s-match-wordnet; do cd $i && mvn clean install clean -Dmaven.test.skip && cd ..; done
 ```
 
-To create binary distribution, use [S-Match Utils](https://github.com/s-match/s-match-utils/), install legacy jars in your local repository
+To create binary distribution, use [S-Match Utils](https://github.com/s-match/s-match-utils/).
+
+***From `s-match-utils` directory:**
+
+Install legacy jars in your local repository:
+
 ```
 cd lib/
 sh install.sh
 ```
 and then execute
+```bash
+mvn clean package -PmakeZip
 ```
-mvn clean package -Psonatype-oss-release
+It will build ```target/s-match-<VERSION>.zip```
+
+To try it right away without unzipping, you can also do the following:
+
+**From `s-match-utils` directory**:
+
+```bash
+cd target/dist/bin
 ```
-It will build ```s-match-utils/target/s-match-<VERSION>.zip```.
+
+Then run
+
+in Linux/Mac:
+```
+./s-match-gui
+```
+In Windows:
+```
+s-match-gui.bat
+```
 
 # Building on a Continuous Integration system
 
